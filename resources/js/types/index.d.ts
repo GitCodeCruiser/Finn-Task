@@ -15,6 +15,13 @@ export interface NavGroup {
     items: NavItem[];
 }
 
+export interface TrackingCode {
+    id: number;
+    name: string;
+    script: string;
+    created_at?: string;
+}
+
 export interface NavItem {
     title: string;
     href: NonNullable<InertiaLinkProps['href']>;
@@ -26,6 +33,11 @@ export interface SharedData {
     name: string;
     auth: Auth;
     sidebarOpen: boolean;
+    tracking_codes: TrackingCode[];
+    flash?: {
+        success?: string;
+        error?: string;
+    };
     [key: string]: unknown;
 }
 
@@ -40,3 +52,5 @@ export interface User {
     updated_at: string;
     [key: string]: unknown; // This allows for additional properties...
 }
+
+export type PageProps<T extends Record<string, unknown> = Record<string, unknown>> = T & SharedData;

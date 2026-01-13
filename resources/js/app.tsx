@@ -4,9 +4,18 @@ import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { initializeTheme } from './hooks/use-appearance';
-
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+
+import { Tolgee, DevTools, TolgeeProvider, FormatSimple } from '@tolgee/react';
+
+const tolgee = Tolgee()
+    .use(DevTools())
+    .use(FormatSimple())
+    .init({
+        language: 'en',
+        apiUrl: import.meta.env.VITE_TOLGEE_API_URL,
+        apiKey: import.meta.env.VITE_TOLGEE_API_KEY,
+    });
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
@@ -20,7 +29,9 @@ createInertiaApp({
 
         root.render(
             <StrictMode>
-                <App {...props} />
+                <TolgeeProvider tolgee={tolgee} fallback="Loading...">
+                    <App {...props} />
+                </TolgeeProvider>
             </StrictMode>,
         );
     },
@@ -30,4 +41,3 @@ createInertiaApp({
 });
 
 // This will set light / dark mode on load...
-initializeTheme();
